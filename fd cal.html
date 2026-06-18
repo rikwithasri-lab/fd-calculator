@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FD Calculator</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #ea66ea 0%, #be8ba9 100%);
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .calculator {
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+                padding: 40px;
+                max-width: 450px;
+                width: 100%;
+            }
+
+            h1 {
+                text-align: center;
+                color: #667eea;
+                margin-bottom: 30px;
+                font-size: 28px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .input-section {
+                margin-bottom: 25px;
+                padding: 15px;
+                background: #f8f9fa;
+                border-radius: 10px;
+                border-left: 4px solid #667eea;
+            }
+
+            label {
+                display: block;
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 8px;
+                font-size: 14px;
+                text-transform: capitalize;
+            }
+
+            input[type="range"] {
+                width: 100%;
+                height: 6px;
+                border-radius: 3px;
+                background: #ddd;
+                outline: none;
+                cursor: pointer;
+                -webkit-appearance: none;
+                margin-bottom: 8px;
+            }
+
+            input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #c066ea;
+                cursor: pointer;
+                box-shadow: 0 2px 5px rgba(180, 14, 153, 0.4);
+            }
+
+            input[type="range"]::-moz-range-thumb {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #667eea;
+                cursor: pointer;
+                border: none;
+                box-shadow: 0 2px 5px rgba(102, 126, 234, 0.4);
+            }
+
+            span {
+                font-weight: 700;
+                color: #667eea;
+                font-size: 16px;
+            }
+
+            button {
+                width: 100%;
+                padding: 12px;
+                background: linear-gradient(135deg, #d866c5 0%, #211a29 100%);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                margin: 20px 0;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+            button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            }
+
+            button:active {
+                transform: translateY(0);
+            }
+
+            .output-section {
+                background: #f0f4ff;
+                border-radius: 10px;
+                padding: 20px;
+                border: 2px solid #667eea;
+            }
+
+            .output-section p {
+                font-size: 15px;
+                color: #333;
+                margin-bottom: 12px;
+                font-weight: 500;
+            }
+
+            .output-section p:last-child {
+                margin-bottom: 0;
+            }
+
+            .output-section span {
+                color: #764ba2;
+                font-weight: 700;
+                font-size: 18px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="calculator">
+        <h1>FD CALCULATOR</h1>
+        <div class="input-section">
+        <label for="investment">Total</label>
+        <input type="range" id="investment" min="1000" max="1000000" step="1000" value="10000">
+        <span id="investment-value">10000</span>
+        </div>
+        <div class="input-section">
+        <label for="interest-rate">rate of interest</label>
+        <input type="range" id="interest-rate" min="1" max="18" step="0.1" value="6.5">
+        <span id="interest-rate-value">6.5%</span>
+        </div>
+        <div class="input-section">
+        <label for="time-period">Time period</label>
+        <input type="range" id="time-period" min="1" max="65" step="1" value="6">
+        <span id="time-period-value">6</span>
+        </div>
+        <button onclick="calculator()">Invest now</button>
+        <div class="output-section">
+            <p>invedsted amount: <span id="invested-amount">---</span></p>
+            <p>estimated return: <span id="estimated-return">---</span></p>
+            <p>Total amount: <span id="total-value">---</span></p>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
